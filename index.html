@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULREBETA - Super Ultra Legendary Royal Elegant BER-TLV Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👑 SULREBETA</h1>
+            <p class="subtitle"><span class="sulrebeta-highlight">S</span>uper <span class="sulrebeta-highlight">U</span>ltra <span class="sulrebeta-highlight">L</span>egendary <span class="sulrebeta-highlight">R</span>oyal <span class="sulrebeta-highlight">E</span>legant <span class="sulrebeta-highlight">BE</span>R-<span class="sulrebeta-highlight">T</span>LV <span class="sulrebeta-highlight">A</span>nalyzer</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-controls">
+                <div class="input-type-selector">
+                    <label for="inputType">입력 형식:</label>
+                    <select id="inputType">
+                        <option value="hex">Hex String</option>
+                        <option value="base64">Base64</option>
+                        <option value="file">Binary File</option>
+                    </select>
+                </div>
+                
+                <div class="example-loader">
+                    <label for="exampleSelect">예제 로드:</label>
+                    <select id="exampleSelect">
+                        <option value="">예제 선택...</option>
+                        <optgroup label="기본 타입">
+                            <option value="simple">간단한 Integer</option>
+                            <option value="boolean">Boolean</option>
+                            <option value="null">NULL</option>
+                            <option value="octet">Octet String</option>
+                            <option value="oid">Object Identifier</option>
+                        </optgroup>
+                        <optgroup label="구조 타입">
+                            <option value="sequence">Sequence</option>
+                            <option value="set">SET</option>
+                            <option value="nestedSequence">중첩 SEQUENCE</option>
+                            <option value="setOf">SET OF</option>
+                        </optgroup>
+                        <optgroup label="문자열 & 시간">
+                            <option value="utf8string">UTF8 String</option>
+                            <option value="printablestring">PrintableString</option>
+                            <option value="utctime">UTCTime</option>
+                        </optgroup>
+                        <optgroup label="고급 예제">
+                            <option value="bitstring">BIT STRING</option>
+                            <option value="negativeInt">음수 INTEGER</option>
+                            <option value="bigInt">큰 INTEGER</option>
+                            <option value="longForm">긴 길이 형식</option>
+                            <option value="asciiTest">ASCII 출력 테스트</option>
+                            <option value="octetStringTlv">OCTET STRING + TLV</option>
+                            <option value="complexOctetTlv">복잡한 OCTET STRING + TLV</option>
+                        </optgroup>
+                        <optgroup label="실제 사용 예제">
+                            <option value="certSubject">인증서 Subject</option>
+                            <option value="rsaAlgId">RSA 알고리즘 ID</option>
+                            <option value="basicConstraints">Basic Constraints</option>
+                            <option value="commonOids">일반적인 OID들</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-area" id="inputArea">
+                <textarea id="hexInput" placeholder="BER-TLV 데이터를 입력하세요 (예: 30820122...)"></textarea>
+                <input type="file" id="fileInput" style="display: none;" accept=".cer,.der,.p7b,.p12">
+            </div>
+
+            <div class="action-buttons">
+                <button id="analyzeBtn">분석하기</button>
+                <button id="clearBtn">초기화</button>
+            </div>
+
+            <div class="converted-hex" id="convertedHex" style="display: none;">
+                <h3>변환된 Hex String:</h3>
+                <div class="hex-display" id="hexDisplay"></div>
+                <button id="copyHexBtn">복사</button>
+            </div>
+        </div>
+
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-header">
+                <h2>분석 결과</h2>
+                <div class="tree-controls">
+                    <button id="expandAllBtn" class="tree-control-btn">전체 펼치기</button>
+                    <button id="collapseAllBtn" class="tree-control-btn">전체 접기</button>
+                </div>
+            </div>
+            <div class="tree-container" id="treeContainer">
+                <!-- 분석 결과가 여기에 표시됩니다 -->
+            </div>
+        </div>
+
+        <div class="error-section" id="errorSection" style="display: none;">
+            <h3>⚠️ 오류</h3>
+            <div class="error-message" id="errorMessage"></div>
+        </div>
+    </div>
+
+    <script src="tlv-parser.js"></script>
+    <script src="oid-database.js"></script>
+    <script src="examples.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
